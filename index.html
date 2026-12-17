@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HD MOD AOV | Gaming Links</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: radial-gradient(circle at top, #1e1b4b 0%, #09090b 100%); color: #fff; min-height: 100vh; display: flex; justify-content: center; padding: 30px 16px; }
+        .container { width: 100%; max-width: 440px; text-align: center; }
+        .badge { display: inline-block; font-size: 11px; letter-spacing: 2px; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); padding: 4px 12px; border-radius: 99px; margin-bottom: 16px; font-weight: 700; }
+        .avatar-img {
+            width: 115px;
+            height: 115px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 28px rgba(168, 85, 247, 0.65), 0 0 12px rgba(56, 189, 248, 0.5);
+            border: 2.5px solid #fbbf24;
+            display: block;
+        }
+        h1 { font-size: 25px; font-weight: 800; letter-spacing: 1px; margin-bottom: 6px; background: linear-gradient(90deg, #ffffff, #fde047); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .desc { font-size: 14px; color: #a1a1aa; margin-bottom: 24px; line-height: 1.5; }
+        .section-title { text-align: left; font-size: 13px; font-weight: 700; color: #d4d4d8; text-transform: uppercase; letter-spacing: 1px; margin: 22px 0 10px 4px; }
+        .link-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 15px 18px; margin-bottom: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; transition: all 0.2s ease; backdrop-filter: blur(10px); }
+        .link-btn:hover { background: rgba(168, 85, 247, 0.2); border-color: #38bdf8; transform: translateY(-2px); }
+        .link-btn.highlight { background: linear-gradient(90deg, rgba(99, 102, 241, 0.28), rgba(168, 85, 247, 0.28)); border-color: rgba(56, 189, 248, 0.5); }
+        .arrow { color: #38bdf8; font-size: 18px; font-weight: bold; }
+        .notice { margin-top: 24px; padding: 12px; background: rgba(234, 179, 8, 0.1); border: 1px solid rgba(234, 179, 8, 0.25); border-radius: 10px; font-size: 12px; color: #fde047; line-height: 1.4; }
+        footer { margin-top: 24px; font-size: 12px; color: #71717a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="badge">HD MOD • AOV • COMMUNITY</div>
+        <img id="ui-logo" src="hdmod.png" alt="HD MOD AOV" class="avatar-img" onerror="this.src='hdmod.jpg'">
+        <h1 id="ui-title">HD MOD AOV ✦</h1>
+        <p class="desc" id="ui-desc">Nơi chia sẻ liên kết tải game, cập nhật bản mod mới nhất và hỗ trợ cộng đồng.</p>
+
+        <div class="section-title">🎮 Link tải game</div>
+        <a id="btn-ios" href="#" target="_blank" class="link-btn highlight"><span>🍎 LINK TẢI GAME IOS</span><span class="arrow">›</span></a>
+        <a id="btn-android" href="#" target="_blank" class="link-btn highlight"><span>🤖 LINK TẢI GAME ANDROID</span><span class="arrow">›</span></a>
+
+        <div class="section-title">🔑 Link Get Key</div>
+        <a id="btn-key-ios" href="#" target="_blank" class="link-btn"><span>🔑 GET KEY CHO IOS</span><span class="arrow">›</span></a>
+        <a id="btn-key-android" href="#" target="_blank" class="link-btn"><span>🔑 GET KEY CHO ANDROID</span><span class="arrow">›</span></a>
+
+        <div class="section-title">📢 Hỗ trợ & Cập nhật</div>
+        <a id="btn-tele" href="#" target="_blank" class="link-btn"><span>✈ CỘNG ĐỒNG TELEGRAM</span><span class="arrow">›</span></a>
+        <a id="btn-zalo" href="#" target="_blank" class="link-btn"><span>☏ LIÊN HỆ ZALO</span><span class="arrow">›</span></a>
+
+        <div class="notice">⚠ Lưu ý: Chỉ tải nội dung từ những đường dẫn chính thức do HD MOD AOV cung cấp. Kiểm tra kỹ liên kết trước khi cài đặt.</div>
+        <footer id="ui-footer">© 2026 HD MOD AOV · ALL RIGHTS RESERVED</footer>
+    </div>
+
+    <script>
+        const timestamp = new Date().getTime();
+        const script = document.createElement('script');
+        script.src = 'config.js?v=' + timestamp;
+        script.onload = function() {
+            document.title = SITE_CONFIG.tenKenh + " | Gaming Links";
+            document.getElementById('ui-title').innerText = SITE_CONFIG.tenKenh;
+            document.getElementById('ui-desc').innerText = SITE_CONFIG.moTa;
+            document.getElementById('ui-footer').innerText = "© 2026 " + SITE_CONFIG.tenKenh + " · ALL RIGHTS RESERVED";
+            
+            if (SITE_CONFIG.anhLogo) {
+                document.getElementById('ui-logo').src = SITE_CONFIG.anhLogo + '?v=' + timestamp;
+            }
+
+            document.getElementById('btn-ios').href = SITE_CONFIG.linkTaiIOS;
+            document.getElementById('btn-android').href = SITE_CONFIG.linkTaiAndroid;
+            document.getElementById('btn-key-ios').href = SITE_CONFIG.linkKeyIOS;
+            document.getElementById('btn-key-android').href = SITE_CONFIG.linkKeyAndroid;
+            document.getElementById('btn-tele').href = SITE_CONFIG.linkTelegram;
+            document.getElementById('btn-zalo').href = SITE_CONFIG.linkZalo;
+        };
+        document.body.appendChild(script);
+    </script>
+</body>
+</html>
