@@ -28,8 +28,9 @@ body { background: #06080d; color: #fff; min-height: 100vh; display: flex; justi
 .cursor { display: inline-block; width: 2px; height: 15px; background: #34d399; vertical-align: middle; margin-left: 2px; animation: blink 0.75s infinite; }
 @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 .circle-socials { display: flex; justify-content: center; gap: 14px; margin-bottom: 26px; }
-.circle-btn { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 800; font-size: 13px; transition: 0.25s; }
-.circle-btn:hover { transform: translateY(-3px); border-color: #38bdf8; background: rgba(56,189,248,0.12); box-shadow: 0 6px 18px rgba(56,189,248,0.2); }
+.circle-btn { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.25s; overflow: hidden; }
+.circle-btn img { width: 24px; height: 24px; object-fit: contain; }
+.circle-btn:hover { transform: translateY(-3px); border-color: #38bdf8; background: rgba(56,189,248,0.15); box-shadow: 0 6px 18px rgba(56,189,248,0.25); }
 .section-header { display: flex; align-items: center; gap: 8px; text-align: left; font-size: 12px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 10px 4px; }
 .section-header::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.1), transparent); }
 .action-card { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 16px; margin-bottom: 12px; background: rgba(16, 20, 31, 0.88); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; text-decoration: none; color: #fff; cursor: pointer; transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1); backdrop-filter: blur(12px); }
@@ -40,7 +41,8 @@ body { background: #06080d; color: #fff; min-height: 100vh; display: flex; justi
 .action-card.primary-card { background: linear-gradient(135deg, rgba(59,130,246,0.24), rgba(139,92,246,0.22)); border-color: rgba(99,102,241,0.5); }
 .action-card.tele-card { background: linear-gradient(135deg, rgba(42,171,238,0.18), rgba(29,142,201,0.12)); border-color: rgba(42,171,238,0.42); }
 .card-left { display: flex; align-items: center; gap: 14px; text-align: left; }
-.brand-box { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 900; font-size: 13px; box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
+.brand-box { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.35); overflow: hidden; }
+.brand-box img { width: 26px; height: 26px; object-fit: contain; }
 .card-title { font-size: 14.5px; font-weight: 700; display: block; color: #f8fafc; }
 .card-desc { font-size: 12px; color: #94a3b8; display: block; margin-top: 2px; }
 .live-timer { display: inline-block; margin-top: 5px; font-family: monospace; font-size: 11px; font-weight: 700; color: #fbbf24; background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.3); padding: 2px 8px; border-radius: 6px; }
@@ -57,7 +59,8 @@ footer { margin-top: 28px; font-size: 12px; color: #64748b; }
 .task-zalo { background: linear-gradient(90deg, #0084FF, #005BE0); box-shadow: 0 6px 20px rgba(0,104,255,0.35); }
 .task-tiktok { background: linear-gradient(90deg, #1f1f27, #111116); border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 6px 20px rgba(0,0,0,0.45); }
 .task-btn.completed { background: linear-gradient(90deg, #10b981, #059669) !important; border-color: transparent !important; box-shadow: 0 6px 20px rgba(16,185,129,0.35) !important; }
-.task-icon { width: 30px; height: 30px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 900; font-size: 11px; }
+.task-icon { width: 32px; height: 32px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+.task-icon img { width: 20px; height: 20px; object-fit: contain; }
 .progress-label { font-size: 13px; color: #94a3b8; font-weight: 600; margin: 14px 0 8px; }
 .progress-track { width: 100%; height: 8px; border-radius: 99px; background: #1e293b; overflow: hidden; margin-bottom: 16px; }
 .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #10b981); transition: width 0.4s ease; }
@@ -80,4 +83,113 @@ footer { margin-top: 28px; font-size: 12px; color: #64748b; }
     <div class="typing-box">and I'm a <span class="typing-highlight" id="typing-text"></span><span class="cursor"></span></div>
 
     <div class="circle-socials">
-        <a id="top-tele" href="#" target="_blank" class="circle-btn" style="color:#38bdf8;">TG</a>
+        <a id="top-tele" href="#" target="_blank" class="circle-btn"><img src="https://simpleicons.org" alt="Telegram"></a>
+        <a id="top-tiktok" href="#" target="_blank" class="circle-btn"><img src="https://simpleicons.org" alt="TikTok"></a>
+        <a id="top-zalo" href="#" target="_blank" class="circle-btn"><img src="https://simpleicons.org" alt="Zalo"></a>
+    </div>
+
+    <div class="section-header">Tải Game</div>
+    <div class="action-card primary-card" onclick="openUnlockModal('taiIOS', 'Tải Game Mod Map iOS')">
+        <div class="card-left">
+            <div class="brand-box" style="background:#18181b;border:1px solid rgba(255,255,255,0.15);"><img src="https://simpleicons.org" alt="iOS"></div>
+            <div><span class="card-title">Mod Map VIP iOS (IPA)</span><span class="card-desc">Tải 1 lần chơi cả mùa • Anti-Ban 100%</span></div>
+        </div>
+        <span class="arrow-pill">›</span>
+    </div>
+
+    <div class="section-header">Kích Hoạt &amp; Key</div>
+    <div class="action-card" onclick="openUnlockModal('getKeyIOS', 'Get Key Mod Map iOS')">
+        <div class="card-left">
+            <div class="brand-box" style="background:rgba(245,158,11,0.18);border:1px solid rgba(245,158,11,0.35);"><img src="https://simpleicons.org" alt="Key"></div>
+            <div><span class="card-title">Get Key Mod Map iOS</span><span class="card-desc">Vượt link lấy key kích hoạt nhanh</span><span class="live-timer" id="live-clock">00:00:00</span></div>
+        </div>
+        <span class="arrow-pill">›</span>
+    </div>
+
+    <a id="btn-tele-key" href="#" target="_blank" class="action-card tele-card">
+        <div class="card-left">
+            <div class="brand-box" style="background:#2AABEE;"><img src="https://simpleicons.org" alt="Telegram"></div>
+            <div><span class="card-title">Nhận Key Miễn Phí Mỗi Ngày</span><span class="card-desc">Tham gia nhóm Telegram phát key tự động</span></div>
+        </div>
+        <span class="arrow-pill">›</span>
+    </a>
+
+    <div class="section-header">Hướng Dẫn &amp; Hỗ Trợ</div>
+    <a id="btn-guide" href="#" target="_blank" class="action-card">
+        <div class="card-left">
+            <div class="brand-box" style="background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.35);"><img src="https://simpleicons.org" alt="Guide"></div>
+            <div><span class="card-title">Hướng Dẫn Cài Đặt &amp; Vượt Link</span><span class="card-desc">Video hướng dẫn chi tiết từng bước</span></div>
+        </div>
+        <span class="arrow-pill">›</span>
+    </a>
+
+    <a id="btn-zalo-admin" href="#" target="_blank" class="action-card">
+        <div class="card-left">
+            <div class="brand-box" style="background:#0068FF;"><img src="https://simpleicons.org" alt="Zalo"></div>
+            <div><span class="card-title">Liên Hệ Zalo Admin</span><span class="card-desc">Hỗ trợ cài đặt &amp; giải đáp thắc mắc 1-1</span></div>
+        </div>
+        <span class="arrow-pill">›</span>
+    </a>
+
+    <footer id="ui-footer">© 2026 HD MOD AOV · ALL RIGHTS RESERVED</footer>
+</div>
+
+<div class="modal-overlay" id="unlock-modal">
+    <div class="unlock-modal">
+        <button class="close-modal" onclick="closeUnlockModal()">✕</button>
+        <div class="modal-title" id="modal-heading">Menu Mod Map iOS</div>
+        <div class="modal-sub">Tham Gia Nhóm Zalo &amp; Follow TikTok Để Mở Khoá</div>
+        <a id="task-zalo-btn" href="#" target="_blank" class="task-btn task-zalo" onclick="completeTask('zalo')">
+            <span class="task-icon"><img src="https://simpleicons.org" alt="Zalo"></span>
+            <span id="task-zalo-text">Tham gia nhóm Zalo nhận Key</span>
+            <span id="task-zalo-status">›</span>
+        </a>
+        <a id="task-tiktok-btn" href="#" target="_blank" class="task-btn task-tiktok" onclick="completeTask('tiktok')">
+            <span class="task-icon"><img src="https://simpleicons.org" alt="TikTok"></span>
+            <span id="task-tiktok-text">Follow kênh TikTok</span>
+            <span id="task-tiktok-status">›</span>
+        </a>
+        <div class="progress-label" id="progress-text">Tiến trình mở khoá 0/2</div>
+        <div class="progress-track"><div class="progress-fill" id="progress-bar"></div></div>
+        <button type="button" id="btn-unlock-action" class="btn-unlock" onclick="goTargetLink()">Mở Khoá</button>
+        <div class="modal-hint" id="modal-hint">Hãy hoàn thành tất cả nhiệm vụ để mở khoá.</div>
+    </div>
+</div>
+
+<script>
+let CURRENT_LINKS = { nhomZalo: "https://zalo.me", kenhTikTok: "https://tiktok.com", taiIOS: "#", getKeyIOS: "#", huongDan: "#", nhomTelegram: "https://t.me", zaloAdmin: "https://zalo.me" };
+
+function applyLinks(cfg) {
+    CURRENT_LINKS = Object.assign(CURRENT_LINKS, cfg);
+    if (cfg.tenKenh) {
+        document.title = cfg.tenKenh + " | Official Hub";
+        document.getElementById('ui-title').innerText = cfg.tenKenh;
+        document.getElementById('ui-footer').innerText = "© 2026 " + cfg.tenKenh + " · ALL RIGHTS RESERVED";
+    }
+    if (cfg.anhLogo) document.getElementById('ui-logo').src = cfg.anhLogo + '?v=' + new Date().getTime();
+    document.getElementById('top-tele').href = CURRENT_LINKS.nhomTelegram;
+    document.getElementById('top-tiktok').href = CURRENT_LINKS.kenhTikTok;
+    document.getElementById('top-zalo').href = CURRENT_LINKS.zaloAdmin;
+    document.getElementById('btn-tele-key').href = CURRENT_LINKS.nhomTelegram;
+    document.getElementById('btn-guide').href = CURRENT_LINKS.huongDan;
+    document.getElementById('btn-zalo-admin').href = CURRENT_LINKS.zaloAdmin;
+    document.getElementById('task-zalo-btn').href = CURRENT_LINKS.nhomZalo;
+    document.getElementById('task-tiktok-btn').href = CURRENT_LINKS.kenhTikTok;
+}
+
+const cfgScript = document.createElement('script');
+cfgScript.src = 'config.js?v=' + new Date().getTime();
+cfgScript.onload = function() { if (typeof SITE_CONFIG !== 'undefined') applyLinks(SITE_CONFIG); };
+document.body.appendChild(cfgScript);
+
+let targetUrl = "#";
+const doneTasks = { zalo: false, tiktok: false };
+let isUnlocked = false;
+
+function openUnlockModal(linkKey, titleText) {
+    targetUrl = CURRENT_LINKS[linkKey] || "#";
+    document.getElementById('modal-heading').innerText = titleText;
+    document.getElementById('unlock-modal').classList.add('show');
+}
+function closeUnlockModal() { document.getElementById('unlock-modal').classList.remove('show'); }
+
