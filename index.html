@@ -3,117 +3,332 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HD MOD AOV | Gaming Links</title>
+    <title>HD MOD AOV | Official Developer Hub</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background: radial-gradient(circle at top, #1e1b4b 0%, #09090b 100%); color: #fff; min-height: 100vh; display: flex; justify-content: center; padding: 30px 16px; }
-        .container { width: 100%; max-width: 440px; text-align: center; }
-        .badge { display: inline-block; font-size: 11px; letter-spacing: 2px; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); padding: 4px 12px; border-radius: 99px; margin-bottom: 16px; font-weight: 700; }
-        .avatar-img {
-            width: 115px;
-            height: 115px;
+        :root {
+            --bg-dark: #06070c;
+            --card-bg: rgba(17, 20, 31, 0.85);
+            --card-hover: rgba(25, 30, 46, 0.96);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --accent-blue: #38bdf8;
+            --accent-purple: #8b5cf6;
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 32px 16px 48px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+            mask-image: radial-gradient(circle at 50% 20%, black 35%, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at 50% 20%, black 35%, transparent 80%);
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .top-glow {
+            position: fixed;
+            top: -140px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 500px;
+            height: 360px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(139, 92, 246, 0.12) 45%, transparent 75%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 430px;
+            text-align: center;
+            animation: fadeUp 0.55s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            border-radius: 99px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #34d399;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
+            animation: pulse 1.6s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.5; }
+        }
+
+        .avatar-box {
+            width: 106px;
+            height: 106px;
             margin: 0 auto 14px;
+            padding: 3px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #38bdf8, #8b5cf6, #fbbf24);
+            box-shadow: 0 0 28px rgba(56, 189, 248, 0.35);
+        }
+
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
             border-radius: 50%;
             object-fit: cover;
-            box-shadow: 0 0 28px rgba(168, 85, 247, 0.65), 0 0 12px rgba(56, 189, 248, 0.5);
-            border: 2.5px solid #fbbf24;
+            background: #0f172a;
+            border: 3px solid var(--bg-dark);
             display: block;
         }
-        h1 { font-size: 25px; font-weight: 800; letter-spacing: 1px; margin-bottom: 6px; background: linear-gradient(90deg, #ffffff, #fde047); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .desc { font-size: 14px; color: #a1a1aa; margin-bottom: 24px; line-height: 1.5; }
-        .section-title { text-align: left; font-size: 12px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin: 22px 0 10px 4px; }
-        .link-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 18px; margin-bottom: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; transition: all 0.2s ease; backdrop-filter: blur(10px); }
-        .link-btn:hover { background: rgba(168, 85, 247, 0.2); border-color: #38bdf8; transform: translateY(-2px); }
-        .link-btn.highlight { background: linear-gradient(90deg, rgba(99, 102, 241, 0.28), rgba(168, 85, 247, 0.28)); border-color: rgba(56, 189, 248, 0.5); }
-        .btn-left { display: flex; align-items: center; gap: 14px; }
-        .brand-icon { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .arrow { color: #38bdf8; font-size: 20px; font-weight: bold; }
-        .notice { margin-top: 24px; padding: 12px; background: rgba(234, 179, 8, 0.1); border: 1px solid rgba(234, 179, 8, 0.25); border-radius: 10px; font-size: 12px; color: #fde047; line-height: 1.4; }
-        footer { margin-top: 24px; font-size: 12px; color: #71717a; }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <div class="badge">HD MOD • AOV • COMMUNITY</div>
-        <img id="ui-logo" src="hdmod.png" alt="HD MOD AOV" class="avatar-img" onerror="this.src='hdmod.jpg'">
-        <h1 id="ui-title">HD MOD AOV ✦</h1>
-        <p class="desc" id="ui-desc">Nơi chia sẻ liên kết tải game, cập nhật bản mod mới nhất và hỗ trợ cộng đồng.</p>
 
-        <!-- MỤC 1: LINK TẢI GAME IOS -->
-        <div class="section-title">LINK TẢI GAME</div>
-        <a id="btn-ios" href="#" target="_blank" class="link-btn highlight">
-            <span class="btn-left">
-                <!-- Logo Apple chuẩn màu trắng trên nền tối -->
-                <span class="brand-icon" style="background: #18181b; border: 1px solid #3f3f46;">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.02 2.96 1.07.08 2.17-.53 2.84-1.34z"/></svg>
-                </span>
-                <span>LINK TẢI GAME IOS</span>
-            </span>
-            <span class="arrow">›</span>
-        </a>
+        .dev-name {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: linear-gradient(90deg, #ffffff 0%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+        }
 
-        <!-- MỤC 2: LINK GET KEY IOS -->
-        <div class="section-title">LINK GET KEY</div>
-        <a id="btn-key-ios" href="#" target="_blank" class="link-btn">
-            <span class="btn-left">
-                <!-- Logo Chìa khóa vàng chuẩn -->
-                <span class="brand-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
-                </span>
-                <span>GET KEY CHO IOS</span>
-            </span>
-            <span class="arrow">›</span>
-        </a>
+        .typing-line {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: #cbd5e1;
+            min-height: 20px;
+            margin-bottom: 20px;
+        }
 
-        <!-- MỤC 3: HỖ TRỢ & CẬP NHẬT -->
-        <div class="section-title">HỖ TRỢ & CẬP NHẬT</div>
-        <a id="btn-tele" href="#" target="_blank" class="link-btn">
-            <span class="btn-left">
-                <!-- Logo Telegram chuẩn nền xanh #24A1DE -->
-                <span class="brand-icon" style="background: #24A1DE;">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-                </span>
-                <span>CỘNG ĐỒNG TELEGRAM</span>
-            </span>
-            <span class="arrow">›</span>
-        </a>
-        <a id="btn-zalo" href="#" target="_blank" class="link-btn">
-            <span class="btn-left">
-                <!-- Logo Zalo chuẩn nền xanh #0068FF -->
-                <span class="brand-icon" style="background: #0068FF;">
-                    <svg width="26" height="26" viewBox="0 0 48 48" fill="none">
-                        <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="15.5">Zalo</text>
-                    </svg>
-                </span>
-                <span>LIÊN HỆ ZALO</span>
-            </span>
-            <span class="arrow">›</span>
-        </a>
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 14px;
+            background: #38bdf8;
+            vertical-align: middle;
+            margin-left: 2px;
+            animation: blink 0.8s infinite;
+        }
 
-        <div class="notice">⚠ Lưu ý: Chỉ tải nội dung từ những đường dẫn chính thức do HD MOD AOV cung cấp. Kiểm tra kỹ liên kết trước khi cài đặt.</div>
-        <footer id="ui-footer">© 2026 HD MOD AOV · ALL RIGHTS RESERVED</footer>
-    </div>
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
 
-    <script>
-        const timestamp = new Date().getTime();
-        const script = document.createElement('script');
-        script.src = 'config.js?v=' + timestamp;
-        script.onload = function() {
-            document.title = SITE_CONFIG.tenKenh + " | Gaming Links";
-            document.getElementById('ui-title').innerText = SITE_CONFIG.tenKenh;
-            document.getElementById('ui-desc').innerText = SITE_CONFIG.moTa;
-            document.getElementById('ui-footer').innerText = "© 2026 " + SITE_CONFIG.tenKenh + " · ALL RIGHTS RESERVED";
-            
-            if (SITE_CONFIG.anhLogo) {
-                document.getElementById('ui-logo').src = SITE_CONFIG.anhLogo + '?v=' + timestamp;
-            }
+        /* KHUNG NHIỆM VỤ MỞ KHÓA GIỐNG ẢNH MẪU */
+        .unlock-panel {
+            background: rgba(15, 20, 32, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 20px;
+            padding: 20px 18px;
+            margin-bottom: 22px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(16px);
+        }
 
-            document.getElementById('btn-ios').href = SITE_CONFIG.linkTaiIOS;
-            document.getElementById('btn-key-ios').href = SITE_CONFIG.linkKeyIOS;
-            document.getElementById('btn-tele').href = SITE_CONFIG.linkTelegram;
-            document.getElementById('btn-zalo').href = SITE_CONFIG.linkZalo;
-        };
-        document.body.appendChild(script);
-    </script>
-</body>
-</html>
+        .unlock-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .unlock-sub {
+            font-size: 12.5px;
+            color: #94a3b8;
+            margin-bottom: 16px;
+        }
+
+        .task-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 13px 16px;
+            margin-bottom: 11px;
+            border-radius: 13px;
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 14.5px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            position: relative;
+        }
+
+        .task-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        .task-zalo {
+            background: linear-gradient(135deg, #0084FF, #005BE0);
+            box-shadow: 0 6px 18px rgba(0, 104, 255, 0.35);
+        }
+
+        .task-tiktok {
+            background: linear-gradient(135deg, #18181b, #09090b);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        .task-btn.completed {
+            background: linear-gradient(135deg, #059669, #047857) !important;
+            border-color: rgba(52, 211, 153, 0.4) !important;
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25) !important;
+        }
+
+        .task-icon-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .progress-label {
+            font-size: 12.5px;
+            color: #94a3b8;
+            font-weight: 600;
+            margin: 12px 0 8px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #38bdf8, #10b981);
+            transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-unlock {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 13px;
+            border-radius: 13px;
+            background: #1e293b;
+            color: #64748b;
+            font-size: 14.5px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            cursor: not-allowed;
+            transition: all 0.25s ease;
+        }
+
+        .btn-unlock.unlocked {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #ffffff;
+            cursor: pointer;
+            border-color: rgba(52, 211, 153, 0.5);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+        }
+
+        .unlock-hint {
+            margin-top: 10px;
+            font-size: 11.5px;
+            color: #64748b;
+        }
+
+        /* KHU VỰC LINK SAU KHI MỞ KHÓA */
+        .locked-links-area {
+            transition: all 0.35s ease;
+        }
+
+        .locked-links-area.is-locked {
+            opacity: 0.32;
+            pointer-events: none;
+            filter: blur(2px);
+            user-select: none;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin: 18px 0 10px 4px;
+        }
+
+        .section-header::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.12), transparent);
+        }
+
+        .action-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 11px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: all 0.22s ease;
+            backdrop-filter: blur(12px);
+        }
+
