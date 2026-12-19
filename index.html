@@ -1,105 +1,15 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HD MOD AOV | Official Hub</title>
-<style>
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-body { background: #07090e radial-gradient(circle at top, #131a2e 0%, #07090e 65%); color: #fff; min-height: 100vh; display: flex; justify-content: center; padding: 34px 16px 50px; overflow-x: hidden; }
-.container { width: 100%; max-width: 420px; text-align: center; }
-.status-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 99px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #e2e8f0; font-size: 12.5px; font-weight: 600; margin-bottom: 20px; }
-.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981; animation: dotPing 1.5s infinite; }
-@keyframes dotPing { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.5; } }
-.avatar-wrap { position: relative; width: 116px; height: 116px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; }
-.avatar-ring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, #38bdf8, #a855f7, #ec4899, #10b981, #38bdf8); animation: spinGlow 4s linear infinite; padding: 3px; }
-@keyframes spinGlow { to { transform: rotate(360deg); } }
-.avatar-wrap img { position: relative; width: 108px; height: 108px; border-radius: 50%; object-fit: cover; background: #0f172a; border: 3px solid #07090e; z-index: 1; }
-.hi-text { font-size: 13.5px; color: #94a3b8; margin-bottom: 4px; }
-.name-row { display: flex; align-items: center; justify-content: center; gap: 7px; margin-bottom: 6px; }
-.dev-name { font-size: 27px; font-weight: 800; color: #fff; }
-.verified-icon { width: 22px; height: 22px; border-radius: 50%; background: #6366f1; color: #fff; font-size: 13px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; }
-.typing-box { font-size: 14.5px; color: #94a3b8; min-height: 24px; margin-bottom: 20px; font-weight: 600; }
-.typing-highlight { color: #34d399; font-weight: 700; }
-.cursor { display: inline-block; width: 2px; height: 15px; background: #34d399; vertical-align: middle; margin-left: 2px; animation: blink 0.75s infinite; }
-@keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-.circle-socials { display: flex; justify-content: center; gap: 14px; margin-bottom: 26px; }
-.circle-btn { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 800; font-size: 14px; transition: 0.2s; }
-.circle-btn:hover { transform: translateY(-3px); border-color: #38bdf8; }
-.section-header { display: flex; align-items: center; gap: 8px; text-align: left; font-size: 13px; font-weight: 700; color: #cbd5e1; margin: 20px 0 10px 4px; }
-.section-header::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.12), transparent); }
-.action-card { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 16px; margin-bottom: 12px; background: #111521; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; text-decoration: none; color: #fff; cursor: pointer; transition: 0.25s; }
-.action-card:hover { transform: translateY(-3px); border-color: rgba(56,189,248,0.55); box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
-.action-card.primary-card { background: linear-gradient(135deg, rgba(59,130,246,0.25), rgba(139,92,246,0.22)); border-color: rgba(99,102,241,0.5); }
-.card-left { display: flex; align-items: center; gap: 14px; text-align: left; }
-.brand-box { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 20px; font-weight: 900; box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
-.card-title { font-size: 14.5px; font-weight: 700; display: block; color: #f8fafc; }
-.card-desc { font-size: 12px; color: #94a3b8; display: block; margin-top: 2px; }
-.live-timer { display: inline-block; margin-top: 5px; font-family: monospace; font-size: 11px; font-weight: 700; color: #fbbf24; background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3); padding: 2px 8px; border-radius: 6px; }
-.arrow-pill { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; color: #38bdf8; font-weight: bold; }
-footer { margin-top: 28px; font-size: 12px; color: #64748b; }
-.modal-overlay { position: fixed; inset: 0; background: rgba(3,5,10,0.88); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999; }
-.modal-overlay.show { display: flex; }
-.unlock-modal { width: 100%; max-width: 390px; background: #101622; border: 1px solid rgba(255,255,255,0.14); border-radius: 22px; padding: 26px 20px 22px; text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.85); }
-.close-modal { position: absolute; top: 14px; right: 16px; background: rgba(255,255,255,0.1); border: none; color: #94a3b8; width: 28px; height: 28px; border-radius: 50%; font-size: 16px; cursor: pointer; }
-.modal-title { font-size: 21px; font-weight: 800; color: #fff; margin-bottom: 6px; }
-.modal-sub { font-size: 13px; color: #94a3b8; margin-bottom: 20px; }
-.task-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 16px; margin-bottom: 12px; border-radius: 14px; text-decoration: none; color: #fff; font-weight: 700; font-size: 14.5px; transition: 0.2s; }
-.task-zalo { background: linear-gradient(90deg, #0ea5e9, #0284c7); box-shadow: 0 6px 20px rgba(14,165,233,0.35); }
-.task-tiktok { background: linear-gradient(90deg, #ef4444, #dc2626); box-shadow: 0 6px 20px rgba(239,68,68,0.35); }
-.task-btn.completed { background: #10b981 !important; box-shadow: 0 6px 20px rgba(16,185,129,0.35) !important; }
-.task-icon { width: 30px; height: 30px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11px; flex-shrink: 0; }
-.progress-label { font-size: 13px; color: #94a3b8; font-weight: 600; margin: 14px 0 8px; }
-.progress-track { width: 100%; height: 8px; border-radius: 99px; background: #1e293b; overflow: hidden; margin-bottom: 16px; }
-.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #10b981); transition: width 0.4s ease; }
-.btn-unlock { width: 100%; padding: 14px; border-radius: 14px; background: #1e293b; color: #64748b; font-size: 15px; font-weight: 700; border: none; cursor: not-allowed; transition: 0.25s; }
-.btn-unlock.unlocked { background: linear-gradient(90deg, #10b981, #059669); color: #fff; cursor: pointer; box-shadow: 0 8px 25px rgba(16,185,129,0.4); }
-.modal-hint { margin-top: 12px; font-size: 11.5px; color: #64748b; }
-</style>
-</head>
-<body>
-<div class="container">
-    <div class="status-badge"><span class="status-dot"></span><span>Đang hoạt động</span></div>
-    <div class="avatar-wrap"><div class="avatar-ring"></div><img id="ui-logo" src="hdmod.png" alt="HD MOD AOV" onerror="this.style.display='none'"></div>
-    <div class="hi-text">Hi, i am</div>
-    <div class="name-row">
-        <h1 class="dev-name" id="ui-title">HD MOD AOV</h1>
-        <span class="verified-icon">✓</span>
-    </div>
-    <div class="typing-box">and I'm a <span class="typing-highlight" id="typing-text"></span><span class="cursor"></span></div>
+const SITE_CONFIG = {
+    tenKenh: "HD MOD AOV",
+    anhLogo: "hdmod.png",
 
-    <div class="circle-socials">
-        <a id="top-tele" href="#" target="_blank" class="circle-btn" style="color:#38bdf8;">✈</a>
-        <a id="top-tiktok" href="#" target="_blank" class="circle-btn" style="color:#fff;">♪</a>
-        <a id="top-zalo" href="#" target="_blank" class="circle-btn"><span style="background:#0068FF;color:#fff;font-size:10px;padding:3px 6px;border-radius:6px;">Zalo</span></a>
-    </div>
+    // 2 LINK NHIỆM VỤ TRONG POPUP MỞ KHOÁ 0/2
+    nhomZalo: "https://zalo.me",
+    kenhTikTok: "https://tiktok.com",
 
-    <div class="section-header">Tải Game 🎮</div>
-    <div class="action-card primary-card" onclick="openUnlockModal('taiIOS', 'Tải Game Mod Map iOS')">
-        <div class="card-left">
-            <div class="brand-box" style="background:#18181b;border:1px solid rgba(255,255,255,0.15);">🍎</div>
-            <div><span class="card-title">Mod Map VIP iOS (IPA)</span><span class="card-desc">Tải 1 lần chơi cả mùa • Anti-Ban 100%</span></div>
-        </div>
-        <span class="arrow-pill">›</span>
-    </div>
-
-    <div class="section-header">Get Key ⚙️</div>
-    <div class="action-card" onclick="openUnlockModal('getKeyIOS', 'Get Key Mod Map iOS')">
-        <div class="card-left">
-            <div class="brand-box" style="background:linear-gradient(135deg,#f59e0b,#b45309);">🔑</div>
-            <div><span class="card-title">Get Key Mod Map iOS</span><span class="card-desc">Nhận key miễn phí kích hoạt mỗi ngày</span><span class="live-timer" id="live-clock">00:00:00</span></div>
-        </div>
-        <span class="arrow-pill">›</span>
-    </div>
-
-    <div class="section-header">Hướng Dẫn &amp; Nhận Key 📖</div>
-    <a id="btn-guide" href="#" target="_blank" class="action-card">
-        <div class="card-left">
-            <div class="brand-box" style="background:linear-gradient(135deg,#10b981,#047857);">▶</div>
-            <div><span class="card-title">Hướng Dẫn Cài Đặt &amp; Vượt Link</span><span class="card-desc">Video hướng dẫn chi tiết từng bước</span></div>
-        </div>
-        <span class="arrow-pill">›</span>
-    </a>
-
-    <a id="btn-tele-key" href="#" target="_blank" class="action-card">
-        <div class="card-left">
+    // CÁC LINK ĐÍCH TRÊN TRANG CHÍNH
+    taiIOS: "https://link-tai-ios-cua-ban.com",
+    getKeyIOS: "https://link-get-key-ios-cua-ban.com",
+    huongDan: "https://link-video-huong-dan-cua-ban.com",
+    nhomTelegram: "https://t.me",
+    zaloAdmin: "https://zalo.me"
+};
