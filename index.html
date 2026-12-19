@@ -1,334 +1,155 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HD MOD AOV | Official Developer Hub</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --bg-dark: #06070c;
-            --card-bg: rgba(17, 20, 31, 0.85);
-            --card-hover: rgba(25, 30, 46, 0.96);
-            --border-color: rgba(255, 255, 255, 0.08);
-            --accent-blue: #38bdf8;
-            --accent-purple: #8b5cf6;
-            --accent-green: #10b981;
-            --accent-amber: #f59e0b;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HD MOD AOV | Official Hub</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body { background: #06070c radial-gradient(circle at top, #171c36 0%, #06070c 65%); color: #fff; min-height: 100vh; display: flex; justify-content: center; padding: 32px 16px 48px; }
+.container { width: 100%; max-width: 420px; text-align: center; }
+.status-badge { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 99px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; font-size: 12px; font-weight: 700; margin-bottom: 16px; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; }
+.avatar-box { width: 104px; height: 104px; margin: 0 auto 14px; padding: 3px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #8b5cf6, #fbbf24); }
+.avatar-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #0f172a; border: 3px solid #06070c; display: block; }
+.dev-name { font-size: 26px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+.typing-line { font-family: monospace; font-size: 14px; color: #38bdf8; min-height: 22px; margin-bottom: 20px; font-weight: 600; }
+.unlock-panel { background: #111524; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 20px; padding: 20px 16px; margin-bottom: 22px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); }
+.unlock-title { font-size: 19px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+.unlock-sub { font-size: 13px; color: #94a3b8; margin-bottom: 16px; }
+.task-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 13px 16px; margin-bottom: 12px; border-radius: 13px; text-decoration: none; color: #fff; font-weight: 700; font-size: 14.5px; transition: 0.2s; }
+.task-btn:hover { transform: translateY(-2px); }
+.task-zalo { background: linear-gradient(135deg, #0084FF, #005BE0); }
+.task-tiktok { background: #18181b; border: 1px solid rgba(255, 255, 255, 0.2); }
+.task-btn.completed { background: #059669 !important; border-color: #34d399 !important; }
+.task-icon { width: 30px; height: 30px; border-radius: 50%; background: #fff; color: #0068FF; font-weight: 900; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+.progress-label { font-size: 13px; color: #cbd5e1; font-weight: 600; margin: 12px 0 8px; }
+.progress-track { width: 100%; height: 8px; border-radius: 99px; background: #1e293b; overflow: hidden; margin-bottom: 14px; }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #10b981); transition: width 0.3s ease; }
+.btn-unlock { width: 100%; padding: 13px; border-radius: 13px; background: #1e293b; color: #64748b; font-size: 15px; font-weight: 700; border: none; cursor: not-allowed; }
+.btn-unlock.unlocked { background: linear-gradient(135deg, #10b981, #059669); color: #fff; cursor: pointer; }
+.unlock-hint { margin-top: 10px; font-size: 12px; color: #64748b; }
+.locked-links-area.is-locked { opacity: 0.3; pointer-events: none; filter: blur(2px); }
+.section-header { text-align: left; font-size: 13px; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin: 18px 0 10px 4px; }
+.action-card { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 16px; margin-bottom: 11px; background: #111524; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; text-decoration: none; color: #fff; }
+.action-card.primary-card { background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(124, 58, 237, 0.25)); border-color: rgba(96, 165, 250, 0.5); }
+.card-left { display: flex; align-items: center; gap: 12px; text-align: left; }
+.icon-square { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.card-title { font-size: 14.5px; font-weight: 700; display: block; }
+.card-desc { font-size: 12px; color: #94a3b8; display: block; }
+.live-timer { display: inline-block; margin-top: 4px; font-family: monospace; font-size: 11px; font-weight: 700; color: #fbbf24; background: rgba(245, 158, 11, 0.15); padding: 2px 8px; border-radius: 6px; }
+.social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.social-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; border-radius: 14px; background: #111524; border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; }
+footer { margin-top: 26px; font-size: 12px; color: #64748b; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="status-badge"><span class="status-dot"></span><span>Đang hoạt động</span></div>
+<div class="avatar-box"><img src="hdmod.png" alt="HD MOD AOV" onerror="this.style.display='none'"></div>
+<div class="dev-name">HD MOD AOV</div>
+<div class="typing-line" id="typing-text">iOS Mod Map Developer</div>
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
+<div class="unlock-panel" id="unlock-box">
+<div class="unlock-title">Menu Mod Map iOS</div>
+<div class="unlock-sub">Tham Gia Nhóm Zalo &amp; Follow TikTok Để Mở Khoá</div>
+<a id="task-zalo-btn" href="#" target="_blank" class="task-btn task-zalo" onclick="completeTask('zalo')">
+<span class="task-icon">Zalo</span>
+<span id="task-zalo-text">Tham gia nhóm Zalo</span>
+<span id="task-zalo-status">›</span>
+</a>
+<a id="task-tiktok-btn" href="#" target="_blank" class="task-btn task-tiktok" onclick="completeTask('tiktok')">
+<span class="task-icon" style="color:#000;">♪</span>
+<span id="task-tiktok-text">Follow kênh TikTok</span>
+<span id="task-tiktok-status">›</span>
+</a>
+<div class="progress-label" id="progress-text">Tiến trình mở khoá 0/2</div>
+<div class="progress-track"><div class="progress-fill" id="progress-bar"></div></div>
+<button type="button" id="btn-unlock-action" class="btn-unlock" onclick="revealLinks()">🔒 Mở Khoá</button>
+<div class="unlock-hint" id="unlock-hint">Hãy hoàn thành tất cả nhiệm vụ để mở khoá.</div>
+</div>
 
-        body {
-            background-color: var(--bg-dark);
-            color: #ffffff;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            padding: 32px 16px 48px;
-            position: relative;
-            overflow-x: hidden;
-        }
+<div class="locked-links-area is-locked" id="links-area">
+<div class="section-header">Tải Game &amp; Kích Hoạt</div>
+<a id="btn-ios" href="#" target="_blank" class="action-card primary-card">
+<div class="card-left">
+<div class="icon-square" style="background:#18181b;">🍎</div>
+<div><span class="card-title">Mod Map VIP iOS (IPA)</span><span class="card-desc">Tải 1 lần chơi cả mùa • Anti-Ban 100%</span></div>
+</div>
+<span>›</span>
+</a>
+<a id="btn-key-ios" href="#" target="_blank" class="action-card">
+<div class="card-left">
+<div class="icon-square" style="background:rgba(245,158,11,0.18);">🔑</div>
+<div><span class="card-title">Get Key Mod Map iOS</span><span class="card-desc">Nhận key miễn phí mỗi ngày</span><span class="live-timer" id="live-clock">00:00:00</span></div>
+</div>
+<span>›</span>
+</a>
+<a id="btn-guide" href="#" target="_blank" class="action-card">
+<div class="card-left">
+<div class="icon-square" style="background:rgba(16,185,129,0.18);color:#34d399;">▶</div>
+<div><span class="card-title">Hướng Dẫn Cài Đặt &amp; Vượt Link</span><span class="card-desc">Video hướng dẫn chi tiết từng bước</span></div>
+</div>
+<span>›</span>
+</a>
+<div class="social-grid">
+<a id="btn-tele" href="#" target="_blank" class="social-btn">✈ Lấy Key Hằng Ngày</a>
+<a id="btn-zalo" href="#" target="_blank" class="social-btn">💬 Liên Hệ Admin</a>
+</div>
+</div>
+<footer>© 2026 HD MOD AOV · ALL RIGHTS RESERVED</footer>
+</div>
 
-        .bg-grid {
-            position: fixed;
-            inset: 0;
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 32px 32px;
-            mask-image: radial-gradient(circle at 50% 20%, black 35%, transparent 80%);
-            -webkit-mask-image: radial-gradient(circle at 50% 20%, black 35%, transparent 80%);
-            pointer-events: none;
-            z-index: -2;
-        }
+<script>
+const MY_LINKS = {
+nhomZalo: "https://zalo.me",
+kenhTikTok: "https://tiktok.com",
+taiIOS: "https://link-tai-ios-cua-ban.com",
+getKeyIOS: "https://link-get-key-ios-cua-ban.com",
+huongDan: "https://link-video-huong-dan.com",
+telegram: "https://t.me",
+zaloAdmin: "https://zalo.me"
+};
 
-        .top-glow {
-            position: fixed;
-            top: -140px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 500px;
-            height: 360px;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(139, 92, 246, 0.12) 45%, transparent 75%);
-            pointer-events: none;
-            z-index: -1;
-        }
+document.getElementById('task-zalo-btn').href = MY_LINKS.nhomZalo;
+document.getElementById('task-tiktok-btn').href = MY_LINKS.kenhTikTok;
+document.getElementById('btn-ios').href = MY_LINKS.taiIOS;
+document.getElementById('btn-key-ios').href = MY_LINKS.getKeyIOS;
+document.getElementById('btn-guide').href = MY_LINKS.huongDan;
+document.getElementById('btn-tele').href = MY_LINKS.telegram;
+document.getElementById('btn-zalo').href = MY_LINKS.zaloAdmin;
 
-        .container {
-            width: 100%;
-            max-width: 430px;
-            text-align: center;
-            animation: fadeUp 0.55s ease-out;
-        }
+const doneTasks = { zalo: false, tiktok: false };
+let isUnlocked = false;
 
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+function completeTask(type) {
+if (doneTasks[type]) return;
+document.getElementById('task-' + type + '-text').innerText = "Đang kiểm tra...";
+document.getElementById('task-' + type + '-status').innerText = "⏳";
+setTimeout(function() {
+doneTasks[type] = true;
+document.getElementById('task-' + type + '-btn').classList.add('completed');
+document.getElementById('task-' + type + '-text').innerText = type === 'zalo' ? "Đã tham gia nhóm Zalo" : "Đã Follow kênh TikTok";
+document.getElementById('task-' + type + '-status').innerText = "✔";
+const count = (doneTasks.zalo ? 1 : 0) + (doneTasks.tiktok ? 1 : 0);
+document.getElementById('progress-text').innerText = "Tiến trình mở khoá " + count + "/2";
+document.getElementById('progress-bar').style.width = (count * 50) + "%";
+if (count === 2) {
+isUnlocked = true;
+const btn = document.getElementById('btn-unlock-action');
+btn.classList.add('unlocked');
+btn.innerText = "🔓 Mở Khoá Ngay";
+document.getElementById('unlock-hint').innerText = "Đã hoàn thành! Bấm nút Mở Khoá phía trên.";
+document.getElementById('unlock-hint').style.color = "#34d399";
+}
+}, 2000);
+}
 
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 5px 14px;
-            border-radius: 99px;
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            color: #34d399;
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 18px;
-        }
+function revealLinks() {
+if (!isUnlocked) return;
+document.getElementById('links-area').classList.remove('is-locked');
+document.getElementById('unlock-box').style.display = 'none';
+}
 
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #10b981;
-            box-shadow: 0 0 10px #10b981;
-            animation: pulse 1.6s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.35); opacity: 0.5; }
-        }
-
-        .avatar-box {
-            width: 106px;
-            height: 106px;
-            margin: 0 auto 14px;
-            padding: 3px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #38bdf8, #8b5cf6, #fbbf24);
-            box-shadow: 0 0 28px rgba(56, 189, 248, 0.35);
-        }
-
-        .avatar-box img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            background: #0f172a;
-            border: 3px solid var(--bg-dark);
-            display: block;
-        }
-
-        .dev-name {
-            font-size: 26px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            background: linear-gradient(90deg, #ffffff 0%, #38bdf8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 4px;
-        }
-
-        .typing-line {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 13px;
-            color: #cbd5e1;
-            min-height: 20px;
-            margin-bottom: 20px;
-        }
-
-        .cursor {
-            display: inline-block;
-            width: 2px;
-            height: 14px;
-            background: #38bdf8;
-            vertical-align: middle;
-            margin-left: 2px;
-            animation: blink 0.8s infinite;
-        }
-
-        @keyframes blink {
-            0%, 49% { opacity: 1; }
-            50%, 100% { opacity: 0; }
-        }
-
-        /* KHUNG NHIỆM VỤ MỞ KHÓA GIỐNG ẢNH MẪU */
-        .unlock-panel {
-            background: rgba(15, 20, 32, 0.92);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            border-radius: 20px;
-            padding: 20px 18px;
-            margin-bottom: 22px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(16px);
-        }
-
-        .unlock-title {
-            font-size: 19px;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 4px;
-        }
-
-        .unlock-sub {
-            font-size: 12.5px;
-            color: #94a3b8;
-            margin-bottom: 16px;
-        }
-
-        .task-btn {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            padding: 13px 16px;
-            margin-bottom: 11px;
-            border-radius: 13px;
-            text-decoration: none;
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 14.5px;
-            transition: all 0.2s ease;
-            cursor: pointer;
-            border: none;
-            position: relative;
-        }
-
-        .task-btn:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.08);
-        }
-
-        .task-zalo {
-            background: linear-gradient(135deg, #0084FF, #005BE0);
-            box-shadow: 0 6px 18px rgba(0, 104, 255, 0.35);
-        }
-
-        .task-tiktok {
-            background: linear-gradient(135deg, #18181b, #09090b);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-        }
-
-        .task-btn.completed {
-            background: linear-gradient(135deg, #059669, #047857) !important;
-            border-color: rgba(52, 211, 153, 0.4) !important;
-            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25) !important;
-        }
-
-        .task-icon-circle {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.18);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .progress-label {
-            font-size: 12.5px;
-            color: #94a3b8;
-            font-weight: 600;
-            margin: 12px 0 8px;
-        }
-
-        .progress-track {
-            width: 100%;
-            height: 8px;
-            border-radius: 99px;
-            background: rgba(255, 255, 255, 0.08);
-            overflow: hidden;
-            margin-bottom: 14px;
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            border-radius: 99px;
-            background: linear-gradient(90deg, #38bdf8, #10b981);
-            transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .btn-unlock {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            padding: 13px;
-            border-radius: 13px;
-            background: #1e293b;
-            color: #64748b;
-            font-size: 14.5px;
-            font-weight: 700;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            cursor: not-allowed;
-            transition: all 0.25s ease;
-        }
-
-        .btn-unlock.unlocked {
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: #ffffff;
-            cursor: pointer;
-            border-color: rgba(52, 211, 153, 0.5);
-            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
-        }
-
-        .unlock-hint {
-            margin-top: 10px;
-            font-size: 11.5px;
-            color: #64748b;
-        }
-
-        /* KHU VỰC LINK SAU KHI MỞ KHÓA */
-        .locked-links-area {
-            transition: all 0.35s ease;
-        }
-
-        .locked-links-area.is-locked {
-            opacity: 0.32;
-            pointer-events: none;
-            filter: blur(2px);
-            user-select: none;
-        }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            text-align: left;
-            font-size: 13px;
-            font-weight: 700;
-            color: #e2e8f0;
-            margin: 18px 0 10px 4px;
-        }
-
-        .section-header::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, rgba(255,255,255,0.12), transparent);
-        }
-
-        .action-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            padding: 14px 16px;
-            margin-bottom: 11px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            text-decoration: none;
-            color: #ffffff;
-            transition: all 0.22s ease;
-            backdrop-filter: blur(12px);
-        }
-
+const phrases = ["iOS Mod Map Developer", "Cập nhật bản Mod mới nhất", "Hỗ trợ cộng đồng AOV 24/7"];
+let pIdx = 0;
