@@ -4,192 +4,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HD MOD AOV | Official Hub</title>
+<link rel="stylesheet" href="https://cloudflare.com">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-body { background: #06080d; color: #fff; min-height: 100vh; display: flex; justify-content: center; padding: 34px 16px 50px; position: relative; overflow-x: hidden; }
+body { background: #05070c; color: #fff; min-height: 100vh; display: flex; justify-content: center; padding: 36px 16px 54px; position: relative; overflow-x: hidden; }
 #bg-canvas { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-.top-aura { position: fixed; top: -150px; left: 50%; transform: translateX(-50%); width: 520px; height: 380px; background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(139, 92, 246, 0.14) 45%, transparent 75%); pointer-events: none; z-index: -2; animation: auraPulse 6s ease-in-out infinite alternate; }
-@keyframes auraPulse { 0% { opacity: 0.7; transform: translateX(-50%) scale(0.95); } 100% { opacity: 1; transform: translateX(-50%) scale(1.1); } }
-.container { width: 100%; max-width: 420px; text-align: center; animation: fadeUp 0.6s ease-out; }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-.status-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 99px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); color: #e2e8f0; font-size: 12.5px; font-weight: 600; margin-bottom: 20px; backdrop-filter: blur(8px); }
+.bg-grid { position: fixed; inset: 0; background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 34px 34px; mask-image: radial-gradient(circle at 50% 25%, black 35%, transparent 80%); -webkit-mask-image: radial-gradient(circle at 50% 25%, black 35%, transparent 80%); z-index: -2; pointer-events: none; }
+.top-aura { position: fixed; top: -160px; left: 50%; transform: translateX(-50%); width: 560px; height: 400px; background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(139, 92, 246, 0.16) 45%, transparent 75%); pointer-events: none; z-index: -2; animation: auraPulse 5s ease-in-out infinite alternate; }
+@keyframes auraPulse { 0% { opacity: 0.65; transform: translateX(-50%) scale(0.92); } 100% { opacity: 1; transform: translateX(-50%) scale(1.12); } }
+.container { width: 100%; max-width: 420px; text-align: center; animation: pageSlide 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes pageSlide { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.status-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 99px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; font-size: 12px; font-weight: 700; margin-bottom: 20px; backdrop-filter: blur(10px); box-shadow: 0 0 20px rgba(16, 185, 129, 0.15); }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981; animation: dotPing 1.5s infinite; }
-@keyframes dotPing { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.5; } }
-.avatar-wrap { position: relative; width: 116px; height: 116px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; }
-.avatar-ring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, #38bdf8, #a855f7, #ec4899, #10b981, #38bdf8); animation: spinGlow 4s linear infinite; padding: 3px; }
+@keyframes dotPing { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.4; } }
+.avatar-wrap { position: relative; width: 118px; height: 118px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; }
+.avatar-ring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, #38bdf8, #a855f7, #fbbf24, #10b981, #38bdf8); animation: spinGlow 3.5s linear infinite; padding: 3px; box-shadow: 0 0 30px rgba(139, 92, 246, 0.35); }
 @keyframes spinGlow { to { transform: rotate(360deg); } }
-.avatar-wrap img { position: relative; width: 108px; height: 108px; border-radius: 50%; object-fit: cover; background: #0f172a; border: 3px solid #06080d; z-index: 1; }
-.hi-text { font-size: 13.5px; color: #94a3b8; margin-bottom: 4px; }
-.name-row { display: flex; align-items: center; justify-content: center; gap: 7px; margin-bottom: 6px; }
-.dev-name { font-size: 27px; font-weight: 800; color: #fff; letter-spacing: 0.3px; }
-.verified-badge { width: 21px; height: 21px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #6366f1); color: #fff; font-size: 12px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 12px rgba(56,189,248,0.5); }
-.typing-box { font-size: 14.5px; color: #94a3b8; min-height: 24px; margin-bottom: 20px; font-weight: 600; }
-.typing-highlight { color: #34d399; font-weight: 700; }
-.cursor { display: inline-block; width: 2px; height: 15px; background: #34d399; vertical-align: middle; margin-left: 2px; animation: blink 0.75s infinite; }
-@keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-.circle-socials { display: flex; justify-content: center; gap: 14px; margin-bottom: 26px; }
-.circle-btn { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.25s; overflow: hidden; }
-.circle-btn img { width: 24px; height: 24px; object-fit: contain; }
-.circle-btn:hover { transform: translateY(-3px); border-color: #38bdf8; background: rgba(56,189,248,0.15); box-shadow: 0 6px 18px rgba(56,189,248,0.25); }
-.section-header { display: flex; align-items: center; gap: 8px; text-align: left; font-size: 12px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 10px 4px; }
-.section-header::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.1), transparent); }
-.action-card { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 16px; margin-bottom: 12px; background: rgba(16, 20, 31, 0.88); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; text-decoration: none; color: #fff; cursor: pointer; transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1); backdrop-filter: blur(12px); }
-.action-card::after, .task-btn::after { content: ""; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent); transform: skewX(-25deg); transition: 0.65s; }
-.action-card:hover::after, .task-btn:hover::after { left: 150%; }
-.action-card:hover { transform: translateY(-3px); border-color: rgba(56,189,248,0.55); box-shadow: 0 10px 26px rgba(56,189,248,0.16); }
+.avatar-wrap img { position: relative; width: 110px; height: 110px; border-radius: 50%; object-fit: cover; background: #0f172a; border: 3px solid #05070c; z-index: 1; }
+.hi-text { font-size: 13.5px; color: #94a3b8; margin-bottom: 4px; letter-spacing: 0.5px; }
+.name-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 6px; }
+.dev-name { font-size: 27px; font-weight: 800; background: linear-gradient(90deg, #ffffff 0%, #e0f2fe 50%, #c084fc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.4px; }
+.verified-badge { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #6366f1); color: #fff; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 14px rgba(56, 189, 248, 0.6); }
+.subtitle-box { font-size: 14.5px; color: #94a3b8; margin-bottom: 22px; font-weight: 600; }
+.subtitle-highlight { color: #38bdf8; font-weight: 700; text-shadow: 0 0 12px rgba(56, 189, 248, 0.4); }
+.circle-socials { display: flex; justify-content: center; gap: 15px; margin-bottom: 28px; }
+.circle-btn { width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); display: flex; align-items: center; justify-content: center; text-decoration: none; color: #fff; font-size: 18px; transition: 0.25s; backdrop-filter: blur(8px); }
+.circle-btn:hover { transform: translateY(-4px) scale(1.06); border-color: #38bdf8; background: rgba(56, 189, 248, 0.15); box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25); }
+.zalo-mini { font-weight: 900; font-size: 11px; background: #0068FF; color: #fff; padding: 3px 6px; border-radius: 6px; letter-spacing: -0.3px; }
+.section-header { display: flex; align-items: center; gap: 10px; text-align: left; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 1.4px; margin: 22px 0 10px 4px; }
+.section-header::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.12), transparent); }
+.action-card { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 16px; margin-bottom: 12px; background: rgba(15, 19, 30, 0.85); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; text-decoration: none; color: #fff; cursor: pointer; transition: 0.25s; backdrop-filter: blur(14px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
+.action-card::after, .task-btn::after { content: ""; position: absolute; top: 0; left: -100%; width: 55%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent); transform: skewX(-25deg); transition: 0.7s; }
+.action-card:hover::after, .task-btn:hover::after { left: 155%; }
+.action-card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.6); box-shadow: 0 12px 28px rgba(56, 189, 248, 0.18); }
 .action-card:active { transform: scale(0.98); }
-.action-card.primary-card { background: linear-gradient(135deg, rgba(59,130,246,0.24), rgba(139,92,246,0.22)); border-color: rgba(99,102,241,0.5); }
-.action-card.tele-card { background: linear-gradient(135deg, rgba(42,171,238,0.18), rgba(29,142,201,0.12)); border-color: rgba(42,171,238,0.42); }
+.action-card.primary-card { background: linear-gradient(135deg, rgba(59, 130, 246, 0.26), rgba(139, 92, 246, 0.22)); border-color: rgba(129, 140, 248, 0.5); }
+.action-card.tele-card { background: linear-gradient(135deg, rgba(42, 171, 238, 0.2), rgba(29, 142, 201, 0.12)); border-color: rgba(42, 171, 238, 0.45); }
 .card-left { display: flex; align-items: center; gap: 14px; text-align: left; }
-.brand-box { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.35); overflow: hidden; }
-.brand-box img { width: 26px; height: 26px; object-fit: contain; }
+.brand-box { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 20px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); }
 .card-title { font-size: 14.5px; font-weight: 700; display: block; color: #f8fafc; }
 .card-desc { font-size: 12px; color: #94a3b8; display: block; margin-top: 2px; }
-.live-timer { display: inline-block; margin-top: 5px; font-family: monospace; font-size: 11px; font-weight: 700; color: #fbbf24; background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.3); padding: 2px 8px; border-radius: 6px; }
-.arrow-pill { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; color: #38bdf8; font-weight: bold; transition: 0.2s; }
-.action-card:hover .arrow-pill { background: rgba(56,189,248,0.2); color: #fff; transform: translateX(2px); }
-footer { margin-top: 28px; font-size: 12px; color: #64748b; }
-.modal-overlay { position: fixed; inset: 0; background: rgba(3,5,10,0.88); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+.live-timer { display: inline-block; margin-top: 5px; font-family: monospace; font-size: 11px; font-weight: 700; color: #fbbf24; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); padding: 2px 8px; border-radius: 6px; }
+.arrow-pill { width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.06); display: flex; align-items: center; justify-content: center; color: #38bdf8; font-size: 12px; transition: 0.2s; }
+.action-card:hover .arrow-pill { background: rgba(56, 189, 248, 0.22); color: #fff; transform: translateX(3px); }
+footer { margin-top: 30px; font-size: 12px; color: #64748b; }
+.modal-overlay { position: fixed; inset: 0; background: rgba(3, 5, 10, 0.88); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999; }
 .modal-overlay.show { display: flex; }
-.unlock-modal { width: 100%; max-width: 390px; background: #101622; border: 1px solid rgba(255,255,255,0.14); border-radius: 22px; padding: 26px 20px 22px; text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.85); }
-.close-modal { position: absolute; top: 14px; right: 16px; background: rgba(255,255,255,0.08); border: none; color: #94a3b8; width: 28px; height: 28px; border-radius: 50%; font-size: 15px; cursor: pointer; }
+.unlock-modal { width: 100%; max-width: 390px; background: #101622; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 22px; padding: 26px 20px 22px; text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85); }
+.close-modal { position: absolute; top: 14px; right: 16px; background: rgba(255, 255, 255, 0.08); border: none; color: #94a3b8; width: 28px; height: 28px; border-radius: 50%; font-size: 14px; cursor: pointer; }
 .modal-title { font-size: 21px; font-weight: 800; color: #fff; margin-bottom: 6px; }
 .modal-sub { font-size: 13px; color: #94a3b8; margin-bottom: 20px; }
 .task-btn { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 16px; margin-bottom: 12px; border-radius: 14px; text-decoration: none; color: #fff; font-weight: 700; font-size: 14.5px; transition: 0.2s; }
-.task-zalo { background: linear-gradient(90deg, #0084FF, #005BE0); box-shadow: 0 6px 20px rgba(0,104,255,0.35); }
-.task-tiktok { background: linear-gradient(90deg, #1f1f27, #111116); border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 6px 20px rgba(0,0,0,0.45); }
-.task-btn.completed { background: linear-gradient(90deg, #10b981, #059669) !important; border-color: transparent !important; box-shadow: 0 6px 20px rgba(16,185,129,0.35) !important; }
-.task-icon { width: 32px; height: 32px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
-.task-icon img { width: 20px; height: 20px; object-fit: contain; }
+.task-zalo { background: linear-gradient(90deg, #0084FF, #005BE0); box-shadow: 0 6px 20px rgba(0, 104, 255, 0.35); }
+.task-tiktok { background: linear-gradient(90deg, #1f1f27, #111116); border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }
+.task-btn.completed { background: linear-gradient(90deg, #10b981, #059669) !important; border-color: transparent !important; box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35) !important; }
+.task-icon { width: 32px; height: 32px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px; }
 .progress-label { font-size: 13px; color: #94a3b8; font-weight: 600; margin: 14px 0 8px; }
 .progress-track { width: 100%; height: 8px; border-radius: 99px; background: #1e293b; overflow: hidden; margin-bottom: 16px; }
 .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #10b981); transition: width 0.4s ease; }
 .btn-unlock { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px; border-radius: 14px; background: #1e293b; color: #64748b; font-size: 15px; font-weight: 700; border: none; cursor: not-allowed; transition: 0.25s; }
-.btn-unlock.unlocked { background: linear-gradient(90deg, #10b981, #059669); color: #fff; cursor: pointer; box-shadow: 0 8px 25px rgba(16,185,129,0.4); }
+.btn-unlock.unlocked { background: linear-gradient(90deg, #10b981, #059669); color: #fff; cursor: pointer; box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4); }
 .modal-hint { margin-top: 12px; font-size: 11.5px; color: #64748b; }
 </style>
 </head>
 <body>
-<canvas id="bg-canvas"></canvas>
-<div class="top-aura"></div>
-<div class="container">
-    <div class="status-badge"><span class="status-dot"></span><span>Đang hoạt động</span></div>
-    <div class="avatar-wrap"><div class="avatar-ring"></div><img id="ui-logo" src="hdmod.png" alt="HD MOD AOV" onerror="this.style.display='none'"></div>
-    <div class="hi-text">Hi, i am</div>
-    <div class="name-row">
-        <h1 class="dev-name" id="ui-title">HD MOD AOV</h1>
-        <span class="verified-badge">✓</span>
-    </div>
-    <div class="typing-box">and I'm a <span class="typing-highlight" id="typing-text"></span><span class="cursor"></span></div>
-
-    <div class="circle-socials">
-        <a id="top-tele" href="#" target="_blank" class="circle-btn"><img src="https://simpleicons.org" alt="Telegram"></a>
-        <a id="top-tiktok" href="#" target="_blank" class="circle-btn"><img src="https://simpleicons.org" alt="TikTok"></a>
-        <a id="top-zalo" href="#" target="_blank" class="circle-btn"><img src="https://simpleicons.org" alt="Zalo"></a>
-    </div>
-
-    <div class="section-header">Tải Game</div>
-    <div class="action-card primary-card" onclick="openUnlockModal('taiIOS', 'Tải Game Mod Map iOS')">
-        <div class="card-left">
-            <div class="brand-box" style="background:#18181b;border:1px solid rgba(255,255,255,0.15);"><img src="https://simpleicons.org" alt="iOS"></div>
-            <div><span class="card-title">Mod Map VIP iOS (IPA)</span><span class="card-desc">Tải 1 lần chơi cả mùa • Anti-Ban 100%</span></div>
-        </div>
-        <span class="arrow-pill">›</span>
-    </div>
-
-    <div class="section-header">Kích Hoạt &amp; Key</div>
-    <div class="action-card" onclick="openUnlockModal('getKeyIOS', 'Get Key Mod Map iOS')">
-        <div class="card-left">
-            <div class="brand-box" style="background:rgba(245,158,11,0.18);border:1px solid rgba(245,158,11,0.35);"><img src="https://simpleicons.org" alt="Key"></div>
-            <div><span class="card-title">Get Key Mod Map iOS</span><span class="card-desc">Vượt link lấy key kích hoạt nhanh</span><span class="live-timer" id="live-clock">00:00:00</span></div>
-        </div>
-        <span class="arrow-pill">›</span>
-    </div>
-
-    <a id="btn-tele-key" href="#" target="_blank" class="action-card tele-card">
-        <div class="card-left">
-            <div class="brand-box" style="background:#2AABEE;"><img src="https://simpleicons.org" alt="Telegram"></div>
-            <div><span class="card-title">Nhận Key Miễn Phí Mỗi Ngày</span><span class="card-desc">Tham gia nhóm Telegram phát key tự động</span></div>
-        </div>
-        <span class="arrow-pill">›</span>
-    </a>
-
-    <div class="section-header">Hướng Dẫn &amp; Hỗ Trợ</div>
-    <a id="btn-guide" href="#" target="_blank" class="action-card">
-        <div class="card-left">
-            <div class="brand-box" style="background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.35);"><img src="https://simpleicons.org" alt="Guide"></div>
-            <div><span class="card-title">Hướng Dẫn Cài Đặt &amp; Vượt Link</span><span class="card-desc">Video hướng dẫn chi tiết từng bước</span></div>
-        </div>
-        <span class="arrow-pill">›</span>
-    </a>
-
-    <a id="btn-zalo-admin" href="#" target="_blank" class="action-card">
-        <div class="card-left">
-            <div class="brand-box" style="background:#0068FF;"><img src="https://simpleicons.org" alt="Zalo"></div>
-            <div><span class="card-title">Liên Hệ Zalo Admin</span><span class="card-desc">Hỗ trợ cài đặt &amp; giải đáp thắc mắc 1-1</span></div>
-        </div>
-        <span class="arrow-pill">›</span>
-    </a>
-
-    <footer id="ui-footer">© 2026 HD MOD AOV · ALL RIGHTS RESERVED</footer>
-</div>
-
-<div class="modal-overlay" id="unlock-modal">
-    <div class="unlock-modal">
-        <button class="close-modal" onclick="closeUnlockModal()">✕</button>
-        <div class="modal-title" id="modal-heading">Menu Mod Map iOS</div>
-        <div class="modal-sub">Tham Gia Nhóm Zalo &amp; Follow TikTok Để Mở Khoá</div>
-        <a id="task-zalo-btn" href="#" target="_blank" class="task-btn task-zalo" onclick="completeTask('zalo')">
-            <span class="task-icon"><img src="https://simpleicons.org" alt="Zalo"></span>
-            <span id="task-zalo-text">Tham gia nhóm Zalo nhận Key</span>
-            <span id="task-zalo-status">›</span>
-        </a>
-        <a id="task-tiktok-btn" href="#" target="_blank" class="task-btn task-tiktok" onclick="completeTask('tiktok')">
-            <span class="task-icon"><img src="https://simpleicons.org" alt="TikTok"></span>
-            <span id="task-tiktok-text">Follow kênh TikTok</span>
-            <span id="task-tiktok-status">›</span>
-        </a>
-        <div class="progress-label" id="progress-text">Tiến trình mở khoá 0/2</div>
-        <div class="progress-track"><div class="progress-fill" id="progress-bar"></div></div>
-        <button type="button" id="btn-unlock-action" class="btn-unlock" onclick="goTargetLink()">Mở Khoá</button>
-        <div class="modal-hint" id="modal-hint">Hãy hoàn thành tất cả nhiệm vụ để mở khoá.</div>
-    </div>
-</div>
-
-<script>
-let CURRENT_LINKS = { nhomZalo: "https://zalo.me", kenhTikTok: "https://tiktok.com", taiIOS: "#", getKeyIOS: "#", huongDan: "#", nhomTelegram: "https://t.me", zaloAdmin: "https://zalo.me" };
-
-function applyLinks(cfg) {
-    CURRENT_LINKS = Object.assign(CURRENT_LINKS, cfg);
-    if (cfg.tenKenh) {
-        document.title = cfg.tenKenh + " | Official Hub";
-        document.getElementById('ui-title').innerText = cfg.tenKenh;
-        document.getElementById('ui-footer').innerText = "© 2026 " + cfg.tenKenh + " · ALL RIGHTS RESERVED";
-    }
-    if (cfg.anhLogo) document.getElementById('ui-logo').src = cfg.anhLogo + '?v=' + new Date().getTime();
-    document.getElementById('top-tele').href = CURRENT_LINKS.nhomTelegram;
-    document.getElementById('top-tiktok').href = CURRENT_LINKS.kenhTikTok;
-    document.getElementById('top-zalo').href = CURRENT_LINKS.zaloAdmin;
-    document.getElementById('btn-tele-key').href = CURRENT_LINKS.nhomTelegram;
-    document.getElementById('btn-guide').href = CURRENT_LINKS.huongDan;
-    document.getElementById('btn-zalo-admin').href = CURRENT_LINKS.zaloAdmin;
-    document.getElementById('task-zalo-btn').href = CURRENT_LINKS.nhomZalo;
-    document.getElementById('task-tiktok-btn').href = CURRENT_LINKS.kenhTikTok;
-}
-
-const cfgScript = document.createElement('script');
-cfgScript.src = 'config.js?v=' + new Date().getTime();
-cfgScript.onload = function() { if (typeof SITE_CONFIG !== 'undefined') applyLinks(SITE_CONFIG); };
-document.body.appendChild(cfgScript);
-
-let targetUrl = "#";
-const doneTasks = { zalo: false, tiktok: false };
-let isUnlocked = false;
-
-function openUnlockModal(linkKey, titleText) {
-    targetUrl = CURRENT_LINKS[linkKey] || "#";
-    document.getElementById('modal-heading').innerText = titleText;
-    document.getElementById('unlock-modal').classList.add('show');
-}
-function closeUnlockModal() { document.getElementById('unlock-modal').classList.remove('show'); }
-
